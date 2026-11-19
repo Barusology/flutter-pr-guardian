@@ -1,0 +1,43 @@
+modules:
+  bitbucket:mergeCheck:
+    - key: flutter-pr-guardian-merge-check
+      function: merge-check
+      name: Flutter PR Guardian
+      description: Deterministic Flutter and Dart pull request analysis.
+      triggers:
+        - on-code-pushed
+  bitbucket:repoPullRequestCard:
+    - key: flutter-pr-guardian-pr-card
+      resource: pr-card
+      resolver:
+        function: resolver
+      render: native
+      title: Flutter PR Guardian
+  bitbucket:repoSettingsMenuPage:
+    - key: flutter-pr-guardian-settings
+      resource: settings
+      resolver:
+        function: resolver
+      render: native
+      title: Flutter PR Guardian
+  function:
+    - key: resolver
+      handler: index.handler
+    - key: merge-check
+      handler: index.mergeCheck
+resources:
+  - key: pr-card
+    path: src/frontend/pr-card.jsx
+  - key: settings
+    path: src/frontend/settings.jsx
+app:
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/c31b456a-78d6-416d-8e5c-0c75562a6027
+permissions:
+  scopes:
+    - read:pullrequest:bitbucket
+    - read:repository:bitbucket
+    - storage:app

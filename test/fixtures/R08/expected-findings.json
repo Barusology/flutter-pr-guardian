@@ -1,0 +1,8 @@
+{
+  "R08_read-plus-update.dart": { "module": "read_modify_write", "findings": [{ "line": 6 }] },
+  "R08_read-minus-set.dart": { "module": "read_modify_write", "findings": [{ "line": 6 }] },
+  "R08_read-increment-update.dart": { "module": "read_modify_write", "findings": [{ "line": 7 }] },
+  "R08_atomic-increment.dart": { "module": "read_modify_write", "findings": [] },
+  "R08_get-without-write.dart": { "module": "read_modify_write", "findings": [] },
+  "R08_different-references.dart": { "module": "read_modify_write", "findings": [] }
+}

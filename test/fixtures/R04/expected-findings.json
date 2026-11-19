@@ -1,0 +1,8 @@
+{
+  "R04_unbounded-snapshots.dart": { "module": "unbounded_query", "findings": [{ "line": 3 }] },
+  "R04_unbounded-get.dart": { "module": "unbounded_query", "findings": [{ "line": 3 }] },
+  "R04_unbounded-multiline.dart": { "module": "unbounded_query", "findings": [{ "line": 4 }] },
+  "R04_limited-query.dart": { "module": "unbounded_query", "findings": [] },
+  "R04_filtered-query.dart": { "module": "unbounded_query", "findings": [] },
+  "R04_non-firestore-query.dart": { "module": "unbounded_query", "findings": [] }
+}

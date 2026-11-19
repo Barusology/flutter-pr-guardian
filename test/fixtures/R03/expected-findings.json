@@ -1,0 +1,8 @@
+{
+  "R03_stream-call-in-build.dart": { "module": "stream_in_build", "findings": [{ "line": 5 }] },
+  "R03_future-call-in-build.dart": { "module": "stream_in_build", "findings": [{ "line": 5 }] },
+  "R03_firestore-snapshots-in-build.dart": { "module": "stream_in_build", "findings": [{ "line": 5 }] },
+  "R03_stored-stream.dart": { "module": "stream_in_build", "findings": [] },
+  "R03_stored-future.dart": { "module": "stream_in_build", "findings": [] },
+  "R03_non-call-value.dart": { "module": "stream_in_build", "findings": [] }
+}

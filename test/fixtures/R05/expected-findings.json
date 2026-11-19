@@ -1,0 +1,8 @@
+{
+  "R05_will-pop-scope.dart": { "module": "deprecated_api", "findings": [{ "line": 3 }] },
+  "R05_raised-button.dart": { "module": "deprecated_api", "findings": [{ "line": 3 }] },
+  "R05_old-snackbar.dart": { "module": "deprecated_api", "findings": [{ "line": 3 }] },
+  "R05_pop-scope.dart": { "module": "deprecated_api", "findings": [] },
+  "R05_elevated-button.dart": { "module": "deprecated_api", "findings": [] },
+  "R05_new-snackbar.dart": { "module": "deprecated_api", "findings": [] }
+}

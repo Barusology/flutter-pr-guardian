@@ -1,0 +1,8 @@
+{
+  "R01_context-after-await.dart": { "module": "context_after_await", "findings": [{ "line": 8 }] },
+  "R01_context-read-after-await.dart": { "module": "context_after_await", "findings": [{ "line": 6 }] },
+  "R01_set-state-after-await.dart": { "module": "context_after_await", "findings": [{ "line": 6 }] },
+  "R01_guard-mounted.dart": { "module": "context_after_await", "findings": [] },
+  "R01_guard-context-mounted.dart": { "module": "context_after_await", "findings": [] },
+  "R01_safe-after-await.dart": { "module": "context_after_await", "findings": [] }
+}

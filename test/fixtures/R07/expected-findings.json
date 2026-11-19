@@ -1,0 +1,31 @@
+{
+  "R07_private-key.dart": {
+    "module": "secrets",
+    "path": "lib/keys.dart",
+    "findings": [{ "file": "lib/keys.dart", "line": 1 }]
+  },
+  "R07_env-file.dart": {
+    "module": "secrets",
+    "path": ".env",
+    "findings": [{ "file": ".env", "line": null }]
+  },
+  "R07_service-account.dart": {
+    "module": "secrets",
+    "path": "assets/service-account.json",
+    "findings": [{ "file": "assets/service-account.json", "line": 3 }]
+  },
+  "R07_firebase-android-config.dart": {
+    "module": "secrets",
+    "path": "android/app/google-services.json",
+    "findings": []
+  },
+  "R07_firebase-ios-config.dart": {
+    "module": "secrets",
+    "path": "ios/Runner/GoogleService-Info.plist",
+    "findings": []
+  },
+  "R07_fake-key-text.dart": {
+    "module": "secrets",
+    "findings": []
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "R06_changes-20-lines.dart": {
+    "module": "no_tests",
+    "path": "lib/profile.dart",
+    "findings": [{ "file": null, "line": null }]
+  },
+  "R06_changes-21-lines.dart": {
+    "module": "no_tests",
+    "path": "lib/features/profile.dart",
+    "findings": [{ "file": null, "line": null }]
+  },
+  "R06_changes-25-lines.dart": {
+    "module": "no_tests",
+    "path": "lib/main.dart",
+    "findings": [{ "file": null, "line": null }]
+  },
+  "R06_changes-19-lines.dart": { "module": "no_tests", "path": "lib/profile.dart", "findings": [] },
+  "R06_test-file-added.dart": {
+    "module": "no_tests",
+    "path": "lib/profile.dart",
+    "extraFiles": [{ "path": "test/profile_test.dart", "source": "void main() {}" }],
+    "findings": []
+  },
+  "R06_generated-file.dart": { "module": "no_tests", "path": "lib/generated.g.dart", "findings": [] }
+}

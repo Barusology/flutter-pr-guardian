@@ -1,0 +1,8 @@
+{
+  "R02_missing-controller-dispose.dart": { "module": "undisposed_resource", "findings": [{ "line": 4 }] },
+  "R02_missing-subscription-cancel.dart": { "module": "undisposed_resource", "findings": [{ "line": 4 }] },
+  "R02_missing-timer-dispose.dart": { "module": "undisposed_resource", "findings": [{ "line": 4 }] },
+  "R02_controller-disposed.dart": { "module": "undisposed_resource", "findings": [] },
+  "R02_subscription-cancelled.dart": { "module": "undisposed_resource", "findings": [] },
+  "R02_timer-cancelled.dart": { "module": "undisposed_resource", "findings": [] }
+}
