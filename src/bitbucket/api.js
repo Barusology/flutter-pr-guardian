@@ -1,4 +1,4 @@
-import api, { route } from '@forge/api';
+import { asApp, asUser, route } from '@forge/api';
 import { hasRepositoryAdminPermission } from './authorization.js';
 
 export class BitbucketApiError extends Error {
@@ -22,14 +22,14 @@ async function ensureOk(response, operation) {
 }
 
 export async function getPullRequest(workspaceId, repositoryId, pullRequestId) {
-  const response = await api.asApp().requestBitbucket(
+  const response = await asApp().requestBitbucket(
     route`/2.0/repositories/${unwrapUuid(workspaceId)}/${unwrapUuid(repositoryId)}/pullrequests/${pullRequestId}`,
   );
   return ensureOk(response, 'pull request').then((okResponse) => okResponse.json());
 }
 
 export async function getPullRequestDiff(workspaceId, repositoryId, pullRequestId) {
-  const response = await api.asApp().requestBitbucket(
+  const response = await asApp().requestBitbucket(
     route`/2.0/repositories/${unwrapUuid(workspaceId)}/${unwrapUuid(repositoryId)}/pullrequests/${pullRequestId}/diff`,
     { headers: { Accept: 'text/plain' } },
   );
@@ -54,7 +54,7 @@ export async function getFileAtCommit(workspaceId, repositoryId, commit, filePat
     (currentPath, segment) => route`${currentPath}/${segment}`,
     route`/2.0/repositories/${unwrapUuid(workspaceId)}/${unwrapUuid(repositoryId)}/src/${commit}`,
   );
-  const response = await api.asApp().requestBitbucket(
+  const response = await asApp().requestBitbucket(
     sourcePath,
     { headers: { Accept: 'text/plain' } },
   );
@@ -69,7 +69,7 @@ export async function getFileAtCommit(workspaceId, repositoryId, commit, filePat
 export async function assertCurrentUserIsRepositoryAdmin(workspaceId, repositoryId) {
   const normalizedWorkspaceId = unwrapUuid(workspaceId);
   const normalizedRepositoryId = unwrapUuid(repositoryId);
-  const response = await api.asUser().requestBitbucket(
+  const response = await asUser().requestBitbucket(
     route`/2.0/user/workspaces/${normalizedWorkspaceId}/permissions/repositories?q=repository.uuid="${normalizedRepositoryId}"`,
     { headers: { Accept: 'application/json' } },
   );

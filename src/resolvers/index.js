@@ -1,9 +1,7 @@
-import Resolver from '@forge/resolver';
+import { makeResolver } from '@forge/resolver';
 import { assertCurrentUserIsRepositoryAdmin } from '../bitbucket/api.js';
 import { getOrAnalyzeBitbucketPullRequest } from '../bitbucket/analyze.js';
 import { getRepositoryConfig, saveRepositoryConfig } from '../storage/config.js';
-
-const resolver = new Resolver();
 
 function getRepositoryId(context) {
   const repositoryId = context?.extension?.repository?.uuid;
@@ -31,28 +29,45 @@ function getPullRequestId(context) {
   return pullRequestId;
 }
 
-resolver.define('getRepositoryConfig', async ({ context }) => {
-  return getRepositoryConfig(getRepositoryId(context));
-});
-
-resolver.define('saveRepositoryConfig', async ({ context, payload }) => {
-  const repositoryId = getRepositoryId(context);
-  if (!(await assertCurrentUserIsRepositoryAdmin(getWorkspaceId(context), repositoryId))) {
-    throw new Error('Only Bitbucket repository administrators can change Flutter PR Guardian settings.');
+function assertAppIsLicensed(context) {
+  // Forge supplies context.license for paid Marketplace apps in production.
+  // It is absent in development, custom environments, and apps that are not
+  // Marketplace-listed, so those environments remain usable for testing.
+  if (context?.license && context.license.active !== true) {
+    throw new Error('Flutter PR Guardian requires an active Marketplace license.');
   }
-  return saveRepositoryConfig(repositoryId, payload);
-});
+}
 
-resolver.define('getPullRequestAnalysis', async ({ context, payload }) => {
-  const repositoryId = getRepositoryId(context);
-  const config = await getRepositoryConfig(repositoryId);
-  return getOrAnalyzeBitbucketPullRequest({
-    workspaceId: getWorkspaceId(context),
-    repositoryId,
-    pullRequestId: getPullRequestId(context),
-    config,
-    refresh: payload?.refresh === true,
-  });
-});
+const resolverDefinitions = {
+  getRepositoryConfig: async ({ context }) => {
+    assertAppIsLicensed(context);
+    return getRepositoryConfig(getRepositoryId(context));
+  },
 
-export const handler = resolver.getDefinitions();
+  saveRepositoryConfig: async ({ context, payload }) => {
+    assertAppIsLicensed(context);
+    const repositoryId = getRepositoryId(context);
+    if (!(await assertCurrentUserIsRepositoryAdmin(getWorkspaceId(context), repositoryId))) {
+      throw new Error('Only Bitbucket repository administrators can change Flutter PR Guardian settings.');
+    }
+    return saveRepositoryConfig(repositoryId, payload);
+  },
+
+  getPullRequestAnalysis: async ({ context, payload }) => {
+    assertAppIsLicensed(context);
+    const repositoryId = getRepositoryId(context);
+    const config = await getRepositoryConfig(repositoryId);
+    return getOrAnalyzeBitbucketPullRequest({
+      workspaceId: getWorkspaceId(context),
+      repositoryId,
+      pullRequestId: getPullRequestId(context),
+      config,
+      refresh: payload?.refresh === true,
+    });
+  },
+};
+
+// `makeResolver` is the package's function-based API. It avoids constructing
+// the CommonJS default export, which Forge's bundler can otherwise represent
+// as a namespace object at runtime.
+export const handler = makeResolver(resolverDefinitions);

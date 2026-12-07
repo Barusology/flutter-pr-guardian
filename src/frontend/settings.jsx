@@ -5,7 +5,7 @@ import ForgeReconciler, {
   Form,
   FormSection,
   Heading,
-  Radio,
+  Label,
   RadioGroup,
   SectionMessage,
   Spinner,
@@ -15,6 +15,7 @@ import ForgeReconciler, {
   Textfield,
 } from '@forge/react';
 import { invoke } from '@forge/bridge';
+import { getLicenseState } from './license';
 
 const RULES = [
   ['R01', 'Widget context used after await'],
@@ -31,10 +32,17 @@ function Settings() {
   const [config, setConfig] = useState(null);
   const [error, setError] = useState('');
   const [saved, setSaved] = useState(false);
+  const [licenseState, setLicenseState] = useState(null);
 
   useEffect(() => {
-    invoke('getRepositoryConfig')
-      .then(setConfig)
+    getLicenseState()
+      .then((state) => {
+        setLicenseState(state);
+        if (state.licensed) {
+          return invoke('getRepositoryConfig').then(setConfig);
+        }
+        return undefined;
+      })
       .catch((requestError) => {
         setError(requestError instanceof Error ? requestError.message : 'Unable to load repository settings.');
       });
@@ -68,6 +76,14 @@ function Settings() {
     return <Spinner />;
   }
 
+  if (licenseState?.licensed === false) {
+    return (
+      <SectionMessage appearance="warning" title="License required">
+        <Text>Flutter PR Guardian settings are unavailable because this installation does not have a valid Marketplace license.</Text>
+      </SectionMessage>
+    );
+  }
+
   if (!config) {
     return (
       <SectionMessage appearance="error" title="Settings unavailable">
@@ -92,46 +108,36 @@ function Settings() {
       ) : null}
       <Form onSubmit={save} submitButtonText="Save settings" submitButtonAppearance="primary">
         <FormSection>
-          <CheckboxGroup name="enabledRules" label="Enabled rules">
-            {RULES.map(([ruleId, label]) => (
-              <Checkbox
-                key={ruleId}
-                label={`${ruleId}: ${label}`}
-                value={ruleId}
-                defaultChecked={config.enabledRules[ruleId]}
-              />
-            ))}
-          </CheckboxGroup>
+          <Label labelFor="enabledRules">Enabled rules</Label>
+          <CheckboxGroup
+            name="enabledRules"
+            options={RULES.map(([ruleId, label]) => ({ label: `${ruleId}: ${label}`, value: ruleId }))}
+            defaultValue={RULES.filter(([ruleId]) => config.enabledRules[ruleId]).map(([ruleId]) => ruleId)}
+          />
         </FormSection>
         <FormSection>
+          <Label labelFor="blockOnSeverity">Block on severity</Label>
+          <Text>Findings at this severity or higher can fail the required merge check.</Text>
           <RadioGroup
             name="blockOnSeverity"
-            label="Block on severity"
-            description="Findings at this severity or higher can fail the required merge check."
-          >
-            {['high', 'medium', 'low'].map((level) => (
-              <Radio
-                key={level}
-                label={level[0].toUpperCase() + level.slice(1)}
-                value={level}
-                defaultChecked={config.blockOnSeverity === level}
-              />
-            ))}
-          </RadioGroup>
+            options={['high', 'medium', 'low'].map((level) => ({
+              name: 'blockOnSeverity',
+              label: level[0].toUpperCase() + level.slice(1),
+              value: level,
+            }))}
+            defaultValue={config.blockOnSeverity}
+          />
+          <Label labelFor="minimumConfidence">Minimum confidence</Label>
+          <Text>Lower-confidence findings are advisory and do not block merges.</Text>
           <RadioGroup
             name="minimumConfidence"
-            label="Minimum confidence"
-            description="Lower-confidence findings are advisory and do not block merges."
-          >
-            {['high', 'medium', 'low'].map((level) => (
-              <Radio
-                key={level}
-                label={level[0].toUpperCase() + level.slice(1)}
-                value={level}
-                defaultChecked={config.minimumConfidence === level}
-              />
-            ))}
-          </RadioGroup>
+            options={['high', 'medium', 'low'].map((level) => ({
+              name: 'minimumConfidence',
+              label: level[0].toUpperCase() + level.slice(1),
+              value: level,
+            }))}
+            defaultValue={config.minimumConfidence}
+          />
           <Textfield
             name="noTestsAddedLinesThreshold"
             label="R06 changed-line threshold"

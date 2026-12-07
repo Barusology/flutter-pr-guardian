@@ -36,6 +36,8 @@ app:
     memoryMB: 256
     architecture: arm64
   id: ari:cloud:ecosystem::app/c31b456a-78d6-416d-8e5c-0c75562a6027
+  licensing:
+    enabled: true
 permissions:
   scopes:
     - read:pullrequest:bitbucket

@@ -9,11 +9,13 @@ import ForgeReconciler, {
   Text,
 } from '@forge/react';
 import { invoke } from '@forge/bridge';
+import { getLicenseState } from './license';
 
 function Card() {
   const [analysis, setAnalysis] = useState(null);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(true);
+  const [licenseState, setLicenseState] = useState(null);
 
   const loadAnalysis = useCallback(async (refresh = false) => {
     setLoading(true);
@@ -28,11 +30,36 @@ function Card() {
   }, []);
 
   useEffect(() => {
-    loadAnalysis();
+    let cancelled = false;
+
+    getLicenseState()
+      .then((state) => {
+        if (cancelled) return;
+        setLicenseState(state);
+        setLoading(state.licensed);
+        if (state.licensed) loadAnalysis();
+      })
+      .catch((requestError) => {
+        if (cancelled) return;
+        setError(requestError instanceof Error ? requestError.message : 'Unable to verify the app license.');
+        setLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
   }, [loadAnalysis]);
 
   if (loading && !analysis) {
     return <Spinner />;
+  }
+
+  if (licenseState?.licensed === false) {
+    return (
+      <SectionMessage appearance="warning" title="License required">
+        <Text>Flutter PR Guardian is not active because this installation does not have a valid Marketplace license.</Text>
+      </SectionMessage>
+    );
   }
 
   if (error && !analysis) {
